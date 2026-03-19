@@ -14,6 +14,7 @@ public class Main {
         Scanner s = new Scanner(f);
 
         Map<String, Integer> map = new TreeMap<>();
+        int total = 0;
 
         while (s.hasNext()) {
             String w = s.next().toLowerCase().replaceAll("[^a-zA-Z]", "");
@@ -24,9 +25,12 @@ public class Main {
                 } else {
                     map.put(w, 1);
                 }
+                total++;
             }
         }
         s.close();
+
+        if (total == 0) return;
 
         int max = 0;
         for (Integer count : map.values()) {
@@ -37,13 +41,16 @@ public class Main {
 
         System.out.println("Статистика:");
         for (String key : map.keySet()) {
-            System.out.println(key + " - " + map.get(key));
+            int count = map.get(key);
+            double pct = (double) count * 100 / total;
+            System.out.printf("%s - %d (%.2f%%)\n", key, count, pct);
         }
 
         System.out.println("\nСамые частые:");
         for (Map.Entry<String, Integer> e : map.entrySet()) {
             if (e.getValue() == max) {
-                System.out.println(e.getKey() + " (" + max + " раз)");
+                double pct = (double) max * 100 / total;
+                System.out.printf("%s - %d (%.2f%%)\n", e.getKey(), max, pct);
             }
         }
     }
