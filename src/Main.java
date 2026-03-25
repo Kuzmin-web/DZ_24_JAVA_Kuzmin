@@ -13,18 +13,16 @@ public class Main {
         File f = new File("file_l3.txt");
         Scanner s = new Scanner(f);
 
+        s.useDelimiter("[^a-zA-Z']+");
+
         Map<String, Integer> map = new TreeMap<>();
         int total = 0;
 
         while (s.hasNext()) {
-            String w = s.next().toLowerCase().replaceAll("[^a-zA-Z]", "");
+            String w = s.next().toLowerCase();
 
             if (!w.isEmpty()) {
-                if (map.containsKey(w)) {
-                    map.put(w, map.get(w) + 1);
-                } else {
-                    map.put(w, 1);
-                }
+                map.put(w, map.getOrDefault(w, 0) + 1);
                 total++;
             }
         }
